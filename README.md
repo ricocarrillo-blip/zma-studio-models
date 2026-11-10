@@ -1,0 +1,15 @@
+# ZMA Studio models
+
+The AI model files that ZMA Studio downloads the first time a feature is used. Only the models are here; the app's code is elsewhere.
+
+Each model runs on the user's own computer. Pictures, videos and sound never leave it.
+
+| App feature | Model | License | Original source | Files here |
+|---|---|---|---|---|
+| Remove background, Select subject | BiRefNet lite (ONNX, 32-bit) | MIT, [licenses/BiRefNet-LICENSE.txt](licenses/BiRefNet-LICENSE.txt) | [ZhengPeng7/BiRefNet](https://github.com/ZhengPeng7/BiRefNet), ONNX conversion [onnx-community/BiRefNet_lite-ONNX](https://huggingface.co/onnx-community/BiRefNet_lite-ONNX) | Release `subject-v1` |
+| Auto captions | Whisper base with word timestamps (ONNX) | MIT, [licenses/Whisper-LICENSE.txt](licenses/Whisper-LICENSE.txt) | [openai/whisper](https://github.com/openai/whisper), ONNX conversion [onnx-community/whisper-base_timestamped](https://huggingface.co/onnx-community/whisper-base_timestamped) | Release `captions-v1` |
+| Upscale pictures | Real-ESRGAN general x4v3 (ONNX, converted from the official weights) | BSD-3-Clause, [licenses/Real-ESRGAN-LICENSE.txt](licenses/Real-ESRGAN-LICENSE.txt) | [xinntao/Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) release v0.2.5.0 | Release `upscale-v1` |
+
+Each release has a `SHA256SUMS.txt`. A file name with `--` in it stands for a folder (`onnx--model.onnx` is `onnx/model.onnx`).
+
+The `catalog` release holds `models.json`: every model, its address, size and SHA-256. The app reads it when it starts and checks every file against its SHA-256 before using it, so a model can be updated without a new app version.
